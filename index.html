@@ -286,15 +286,15 @@ function resetGame() {
     // Game Synchronized Asset Registries
     const registry = {
         flower: [
-            { id: 'fl_1', name: 'Flower 01', file: 'Flower_01.png', cost: 15, size: 30 },
-            { id: 'fl_2', name: 'Flower 02', file: 'Flower_02.png', cost: 25, size: 30},
-            { id: 'fl_3', name: 'Flower 03', file: 'Flower_03.png', cost: 35, size: 30},
-            { id: 'fl_4', name: 'Flower 04', file: 'Flower_04.png', cost: 45, size: 30 },
-            { id: 'fl_5', name: 'Flower 05', file: 'Flower_05.png', cost: 55, size: 30 },
-            { id: 'fl_6', name: 'Flower 06', file: 'Flower_06.png', cost: 65, size: 30},
-            { id: 'fl_7', name: 'Flower 07', file: 'Flower_07.png', cost: 75, size: 30 },
-            { id: 'fl_8', name: 'Flower 08', file: 'Flower_08.png', cost: 85, size: 30 },
-            { id: 'fl_9', name: 'Flower 09', file: 'Flower_09.png', cost: 95, size: 30}
+            { id: 'fl_1', name: 'Flower 01', file: 'Flower_01.png', cost: 15, size: 40 },
+            { id: 'fl_2', name: 'Flower 02', file: 'Flower_02.png', cost: 25, size: 40},
+            { id: 'fl_3', name: 'Flower 03', file: 'Flower_03.png', cost: 35, size: 40},
+            { id: 'fl_4', name: 'Flower 04', file: 'Flower_04.png', cost: 45, size: 40 },
+            { id: 'fl_5', name: 'Flower 05', file: 'Flower_05.png', cost: 55, size: 40 },
+            { id: 'fl_6', name: 'Flower 06', file: 'Flower_06.png', cost: 65, size: 40},
+            { id: 'fl_7', name: 'Flower 07', file: 'Flower_07.png', cost: 75, size: 40 },
+            { id: 'fl_8', name: 'Flower 08', file: 'Flower_08.png', cost: 85, size: 40 },
+            { id: 'fl_9', name: 'Flower 09', file: 'Flower_09.png', cost: 95, size: 40}
         ],
         
         beautiful: [
@@ -518,6 +518,28 @@ function resetGame() {
         if (isNew) node.classList.add('editing');
         node.style.left = x + 'px'; node.style.top = y + 'px';
         node.dataset.uid = uniqueId || 'uid_' + Date.now() + '_' + Math.floor(Math.random()*1000);
+    const existingNodes = document.querySelectorAll('.node');
+    for (let n of existingNodes) {
+        let nodeX = parseFloat(n.style.left);
+        let nodeY = parseFloat(n.style.top);
+        let distance = Math.sqrt(Math.pow(nodeX - x, 2) + Math.pow(nodeY - y, 2));
+        if (distance < 50) {
+            alert("ဒီနေရာမှာ ပစ္စည်းအရမ်းနီးကပ်နေပါတယ်!");
+           
+        return;
+            // ခြံစည်းရိုးရှိမရှိ စစ်ဆေးခြင်း
+let elements = document.elementsFromPoint(x, y);
+for (let el of elements) {
+    if (el.classList.contains('fence')) {
+        alert("ခြံစည်းရိုးပေါ် စိုက်လို့မရပါဘူး!");
+        return;
+    }
+}
+
+}
+
+        }
+    }
 
         node.innerHTML = `
             <div class="revenue-bubble">🪙 0</div>
