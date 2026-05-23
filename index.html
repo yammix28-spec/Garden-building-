@@ -513,44 +513,7 @@ function resetGame() {
     }
 
     // Node Fabrication Pipeline Engine
-    function spawnNodeEngine(item, x, y, isNew, uniqueId = null, currentCoins = 0, currentSeconds = 300) {
-        const node = document.createElement('div'); node.className = 'node';
-        if (isNew) node.classList.add('editing');
-        node.style.left = x + 'px'; node.style.top = y + 'px';
-        node.dataset.uid = uniqueId || 'uid_' + Date.now() + '_' + Math.floor(Math.random()*1000);
-    const existingNodes = document.querySelectorAll('.node');
-    for (let n of existingNodes) {
-        let nodeX = parseFloat(n.style.left);
-        let nodeY = parseFloat(n.style.top);
-        let distance = Math.sqrt(Math.pow(nodeX - x, 2) + Math.pow(nodeY - y, 2));
-        if (distance < 50) {
-            alert("ဒီနေရာမှာ ပစ္စည်းအရမ်းနီးကပ်နေပါတယ်!");
-           
-        return;
-            // ခြံစည်းရိုးရှိမရှိ စစ်ဆေးခြင်း
-let elements = document.elementsFromPoint(x, y);
-for (let el of elements) {
-    if (el.classList.contains('fence')) {
-        alert("ခြံစည်းရိုးပေါ် စိုက်လို့မရပါဘူး!");
-        return
-
-        node.innerHTML = `
-            <div class="revenue-bubble">🪙 0</div>
-            <img src="${item.file}" width="${item.size}">
-            <div class="shop-timer-label">05:00</div>
-            <div class="store-btn">STORAGE</div>
-            <div class="node-ctrl"><div class="ctrl-icon ctrl-yes"></div><div class="ctrl-icon ctrl-no"></div></div>
-        `;
-
-        let isDrag = false, ox = 0, oy = 0, oldX = x, oldY = y;
-
-        const startDrag = (e) => {
-            if (!node.classList.contains('editing')) return; // ဖိမထားပါက လုံးဝ ရွှေ့၍မရစေရန် ပိတ်ထားမှု
-            if(e.target.classList.contains('ctrl-icon') || e.target.classList.contains('store-btn')) return;
-            isDrag = true;
-            let cx = e.touches ? e.touches[0].clientX : e.clientX; let cy = e.touches ? e.touches[0].clientY : e.clientY;
-            ox = cx - node.offsetLeft * scale; oy = cy - node.offsetTop * scale;
-        };
+  fu 
         const moveDrag = (e) => {
             if(!isDrag) return;
             let cx = e.touches ? e.touches[0].clientX : e.clientX; let cy = e.touches ? e.touches[0].clientY : e.clientY;
@@ -578,14 +541,50 @@ node.querySelector('.ctrl-yes').onclick = (e) => {
                 return;
             }
 
-            node.classList.remove('editing');
+            function spawnNodeEngine(item, x, y, isNew, uniqueId = null, currentCoins = 0, currentSeconds = 300) {
+    const node = document.createElement('div');
+    node.className = 'node';
+    if (isNew) node.classList.add('editing');
+    node.style.left = x + 'px'; 
+    node.style.top = y + 'px';
+    node.dataset.uid = uniqueId || 'uid_' + Date.now() + '_' + Math.floor(Math.random()*1000);
 
-            if(isNew) {
-                if(item.type === 'dia') gameData.diamonds -= item.cost; else gameData.coins -= item.cost;
-                gameData.placedItems.push({ uniqueId: node.dataset.uid, id: item.id, x: curX, y: curY, accumulatedCoins: 0, secondsLeft: 300 });
-                
-                // Item ၅ ခုပြည့်ပါက Level တက်မည့် ဆတိုးစနစ်
-                gameData.itemsBuiltCount++;
+    node.innerHTML = `
+        <div class="revenue-bubble">🪙 0</div>
+        <img src="${item.file}" width="${item.size}">
+        <div class="shop-timer-label">05:00</div>
+        <div class="store-btn">STORAGE</div>
+        <div class="node-ctrl"><div class="ctrl-icon ctrl-yes"></div><div class="ctrl-icon ctrl-no"></div></div>
+    `;
+
+    document.getElementById('map-canvas').appendChild(node);
+
+    // Event Listeners များ
+    node.querySelector('.ctrl-yes').onclick = (e) => {
+        e.stopPropagation();
+        node.classList.remove('editing');
+        node.querySelector('.node-ctrl').style.display = 'none';
+        saveGameDataEngine();
+    };
+
+    node.querySelector('.ctrl-no').onclick = (e) => {
+        e.stopPropagation();
+        node.remove();
+        gameData.placedItems = gameData.placedItems.filter(i => i.uniqueId !== node.dataset.uid);
+        saveGameDataEngine();
+    };
+
+    node.querySelector('.store-btn').onclick = (e) => {
+        e.stopPropagation();
+        node.remove();
+        gameData.storedItems.push(item);
+        gameData.placedItems = gameData.placedItems.filter(i => i.uniqueId !== node.dataset.uid);
+        saveGameDataEngine();
+    };
+
+    refreshZIndexesEngine();
+}
+
                 if(gameData.itemsBuiltCount >= 5) {
                     gameData.itemsBuiltCount = 0; gameData.level++;
                     setTimeout(triggerLevelUpScreenEngine, 600);
