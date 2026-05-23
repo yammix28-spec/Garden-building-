@@ -286,27 +286,27 @@ function resetGame() {
     // Game Synchronized Asset Registries
     const registry = {
         flower: [
-            { id: 'fl_1', name: 'Flower 01', file: 'Flower_01.png', cost: 15, size: 55 },
-            { id: 'fl_2', name: 'Flower 02', file: 'Flower_02.png', cost: 25, size: 55 },
-            { id: 'fl_3', name: 'Flower 03', file: 'Flower_03.png', cost: 35, size: 55 },
-            { id: 'fl_4', name: 'Flower 04', file: 'Flower_04.png', cost: 45, size: 55 },
-            { id: 'fl_5', name: 'Flower 05', file: 'Flower_05.png', cost: 55, size: 55 },
-            { id: 'fl_6', name: 'Flower 06', file: 'Flower_06.png', cost: 65, size: 55 },
-            { id: 'fl_7', name: 'Flower 07', file: 'Flower_07.png', cost: 75, size: 55 },
-            { id: 'fl_8', name: 'Flower 08', file: 'Flower_08.png', cost: 85, size: 55 },
-            { id: 'fl_9', name: 'Flower 09', file: 'Flower_09.png', cost: 95, size: 55 }
+            { id: 'fl_1', name: 'Flower 01', file: 'Flower_01.png', cost: 15, size: 30 },
+            { id: 'fl_2', name: 'Flower 02', file: 'Flower_02.png', cost: 25, size: 30},
+            { id: 'fl_3', name: 'Flower 03', file: 'Flower_03.png', cost: 35, size: 30},
+            { id: 'fl_4', name: 'Flower 04', file: 'Flower_04.png', cost: 45, size: 30 },
+            { id: 'fl_5', name: 'Flower 05', file: 'Flower_05.png', cost: 55, size: 30 },
+            { id: 'fl_6', name: 'Flower 06', file: 'Flower_06.png', cost: 65, size: 30},
+            { id: 'fl_7', name: 'Flower 07', file: 'Flower_07.png', cost: 75, size: 30 },
+            { id: 'fl_8', name: 'Flower 08', file: 'Flower_08.png', cost: 85, size: 30 },
+            { id: 'fl_9', name: 'Flower 09', file: 'Flower_09.png', cost: 95, size: 30}
         ],
         
         beautiful: [
-            { id: 'bt_1', name: 'Beautiful 01', file: 'Beautiful_item01.png', cost: 60, size: 85 },
-            { id: 'bt_2', name: 'Beautiful 02', file: 'Beautiful_item02.png', cost: 95, size: 55 },
-            { id: 'bt_3', name: 'Beautiful 03', file: 'Beautiful_item03.png', cost: 140, size: 80 },
-            { id: 'bt_4', name: 'Beautiful 04', file: 'Beautiful_item04.png', cost: 80, size: 65 },
+            { id: 'bt_1', name: 'Beautiful 01', file: 'Beautiful_item01.png', cost: 60, size: 300 },
+            { id: 'bt_2', name: 'Beautiful 02', file: 'Beautiful_item02.png', cost: 95, size: 200},
+            { id: 'bt_3', name: 'Beautiful 03', file: 'Beautiful_item03.png', cost: 140, size: 85},
+            { id: 'bt_4', name: 'Beautiful 04', file: 'Beautiful_item04.png', cost: 80, size:85 },
             { id: 'bt_5', name: 'Beautiful 05', file: 'Beautiful_item05.png', cost: 220, size: 85 },
-            { id: 'bt_6', name: 'Beautiful 06', file: 'Beautiful_item06.png', cost: 450, size: 70 },
-            { id: 'bt_7', name: 'Beautiful 07', file: 'Beautiful_item07.png', cost: 380, size: 90 },
-            { id: 'bt_8', name: 'Beautiful 08', file: 'Beautiful_item08.png', cost: 70, size: 85 },
-            { id: 'bt_9', name: 'Beautiful 09', file: 'Beautiful_item09.png', cost: 600, size: 100 },
+            { id: 'bt_6', name: 'Beautiful 06', file: 'Beautiful_item06.png', cost: 450, size: 200},
+            { id: 'bt_7', name: 'Beautiful 07', file: 'Beautiful_item07.png', cost: 380, size: 200 },
+            { id: 'bt_8', name: 'Beautiful 08', file: 'Beautiful_item08.png', cost: 70, size: 200 },
+            { id: 'bt_9', name: 'Beautiful 09', file: 'Beautiful_item09.png', cost: 600, size: 85},
             // Special Items (Beautiful ထဲတွင် ရှိမည်၊ စိန်ဖြင့်သာ ဝယ်ယူရမည်)
             { id: 'sp_1', name: 'Special 01', file: 'Special_item01.png', cost: 10, size: 75, type: 'dia' },
             { id: 'sp_2', name: 'Special 02', file: 'Special_item02.png', cost: 25, size: 110, type: 'dia' },
@@ -314,14 +314,14 @@ function resetGame() {
         ],
         
         ownshop: [
-            { id: 'sh_bakery', name: 'Bakery Shop', file: 'Bakery_shop00.png', cost: 180, size: 110, incomeRate: 10, givesMoney: true },
-            { id: 'sh_juice', name: 'Juice Shop', file: 'Juice_shop00.png', cost: 350, size: 110, incomeRate: 20, givesMoney: true },
-            { id: 'sh_coffee', name: 'Coffee Shop', file: 'Coffee_shop00.png', cost: 550, size: 115, incomeRate: 25, givesMoney: true },
-            { id: 'sh_storage', name: 'Storage House', file: 'Storagehouse_level1.png', cost: 200, size: 120, isStorage: true }
+            { id: 'sh_bakery', name: 'Bakery Shop', file: 'Bakery_shop00.png', cost: 180, size: 300, incomeRate: 10, givesMoney: true },
+            { id: 'sh_juice', name: 'Juice Shop', file: 'Juice_shop00.png', cost: 350, size: 300, incomeRate: 20, givesMoney: true },
+            { id: 'sh_coffee', name: 'Coffee Shop', file: 'Coffee_shop00.png', cost: 550, size: 300, incomeRate: 25, givesMoney: true },
+            { id: 'sh_storage', name: 'Storage House', file: 'Storagehouse_level1.png', cost: 200, size: 300, isStorage: true }
         ],
         
         fish: [
-            { id: 'sh_fishhouse', name: 'Fish House', file: 'Fish house_level1.png', cost: 400, size: 130, isFishHouse: true },
+            { id: 'sh_fishhouse', name: 'Fish House', file: 'Fish house_level1.png', cost: 400, size: 300, isFishHouse: true },
             // ငါးများ ဆတိုးစနစ်ဖြင့် Level အလိုက် သော့ပွင့်မည့်ပုံစံ
             ...Array.from({length: 10}, (_, i) => ({ id: `fs_${i+1}`, name: `Fish ${i+1 < 10 ? '0'+(i+1) : i+1}`, file: `Fish_${i+1 < 10 ? '0'+(i+1) : i+1}.png`, cost: 125 + (i * 85), size: 55, isRealFish: true, unlockLvl: i===0||i===1||i===2 ? 1 : i===3 ? 5 : 5 + ((i-3)*2) }))
         ]
@@ -541,6 +541,13 @@ function resetGame() {
             let cx = e.touches ? e.touches[0].clientX : e.clientX; let cy = e.touches ? e.touches[0].clientY : e.clientY;
             node.style.left = ((cx - ox) / scale) + 'px'; node.style.top = ((cy - oy) / scale) + 'px';
         };
+node.querySelector('.ctrl-yes').onclick = (e) => {
+    node.classList.remove('editing');
+    node.querySelector('.node-ctrl').style.display = 'none';
+    item.isNew = false;
+    saveGameDataEngine();
+    refreshZIndexesEngine(); 
+};
 
         node.addEventListener('mousedown', startDrag); document.addEventListener('mousemove', moveDrag);
         node.addEventListener('touchstart', startDrag, {passive:true}); document.addEventListener('touchmove', moveDrag, {passive:true});
@@ -596,7 +603,7 @@ function resetGame() {
         };
 
         document.getElementById('map-canvas').appendChild(node);
-        if(currentCoins > 0) {
+        if(currentCoins > 0) {refreshZIndexesEngine();
             let bub = node.querySelector('.revenue-bubble'); bub.innerText = `🪙 ${currentCoins}`; bub.style.display = 'block';
             let tLabel = node.querySelector('.shop-timer-label'); if(tLabel) tLabel.style.display = 'none';
         }
